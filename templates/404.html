@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card shadow-sm text-center">
+    <div class="card-body">
+        <h1 class="display-5 text-primary fw-bold">Помилка 404</h1>
+        <p class="lead">Сторінку не знайдено.</p>
+
+        <a href="{{ url_for('index') }}" class="btn btn-primary">
+            На головну
+        </a>
+    </div>
+</section>
+{% endblock %}

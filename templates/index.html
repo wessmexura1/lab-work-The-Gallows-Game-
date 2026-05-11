@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="card shadow-sm game-card">
+    <div class="card-body">
+        <h1 class="h3 text-center text-primary mb-4">Гра «Шибениця»</h1>
+
+        <div class="row g-4 align-items-start">
+            <div class="col-md-5">
+                <div class="hangman-box">
+                    <pre>{{ game.hangman_picture }}</pre>
+                </div>
+
+                <div class="mt-3">
+                    <p class="mb-1">
+                        <strong>Помилки:</strong> {{ game.errors }} / {{ game.max_errors }}
+                    </p>
+
+                    <div class="progress">
+                        <div
+                            class="progress-bar bg-danger"
+                            role="progressbar"
+                            style="width: {{ (game.errors / game.max_errors) * 100 }}%;"
+                            aria-valuenow="{{ game.errors }}"
+                            aria-valuemin="0"
+                            aria-valuemax="{{ game.max_errors }}"
+                        ></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-7">
+                <div class="word-box text-center mb-4">
+                    {{ game.displayed_word }}
+                </div>
+
+                {% if game.game_status == "playing" %}
+                    <form method="POST" action="{{ url_for('guess') }}" class="mb-4">
+                        <label for="letter" class="form-label fw-semibold">
+                            Введіть одну літеру
+                        </label>
+
+                        <div class="input-group">
+                            <input
+                                type="text"
+                                class="form-control"
+                                id="letter"
+                                name="letter"
+                                maxlength="1"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <button type="submit" class="btn btn-primary">
+                                Перевірити
+                            </button>
+                        </div>
+                    </form>
+                {% endif %}
+
+                {% if game.game_status == "won" %}
+                    <div class="alert alert-success text-center">
+                        Гру завершено перемогою. Слово відгадано: <strong>{{ game.word }}</strong>
+                    </div>
+                {% elif game.game_status == "lost" %}
+                    <div class="alert alert-danger text-center">
+                        Гру завершено поразкою. Загадане слово: <strong>{{ game.word }}</strong>
+                    </div>
+                {% endif %}
+
+                <div class="letters-block mb-3">
+                    <h2 class="h5">Правильні літери</h2>
+
+                    {% if game.correct_letters %}
+                        {% for letter in game.correct_letters %}
+                            <span class="badge text-bg-success letter-badge">{{ letter }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted mb-0">Поки що правильних літер немає.</p>
+                    {% endif %}
+                </div>
+
+                <div class="letters-block mb-4">
+                    <h2 class="h5">Неправильні літери</h2>
+
+                    {% if game.wrong_letters %}
+                        {% for letter in game.wrong_letters %}
+                            <span class="badge text-bg-danger letter-badge">{{ letter }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <p class="text-muted mb-0">Поки що неправильних літер немає.</p>
+                    {% endif %}
+                </div>
+
+                <form method="POST" action="{{ url_for('new_game') }}">
+                    <button type="submit" class="btn btn-outline-primary">
+                        Нова гра
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,92 @@
+body {
+    background-color: #f4f6fb;
+}
+
+.card {
+    border: none;
+    border-radius: 16px;
+}
+
+.bg-primary {
+    background-color: #3f3fa8 !important;
+}
+
+.text-primary {
+    color: #3f3fa8 !important;
+}
+
+.btn-primary {
+    background-color: #3f3fa8;
+    border-color: #3f3fa8;
+}
+
+.btn-primary:hover {
+    background-color: #33338f;
+    border-color: #33338f;
+}
+
+.btn-outline-primary {
+    color: #3f3fa8;
+    border-color: #3f3fa8;
+}
+
+.btn-outline-primary:hover {
+    background-color: #3f3fa8;
+    border-color: #3f3fa8;
+}
+
+.game-card {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.hangman-box {
+    background-color: #111827;
+    color: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hangman-box pre {
+    margin: 0;
+    font-size: 20px;
+    line-height: 1.25;
+}
+
+.word-box {
+    font-size: 42px;
+    font-weight: 700;
+    letter-spacing: 10px;
+    color: #2f2f8f;
+    background-color: #eef1ff;
+    border-radius: 14px;
+    padding: 20px;
+}
+
+.letter-badge {
+    font-size: 18px;
+    margin-right: 6px;
+    margin-bottom: 6px;
+    padding: 8px 12px;
+}
+
+.alert {
+    border-radius: 12px;
+}
+
+.form-control {
+    border-radius: 10px 0 0 10px;
+}
+
+.input-group .btn {
+    border-radius: 0 10px 10px 0;
+}
+
+.progress {
+    height: 12px;
+    border-radius: 20px;
+}
